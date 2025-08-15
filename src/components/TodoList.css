@@ -1,0 +1,64 @@
+.todo-list {
+  padding: 20px 30px;
+  min-height: 200px;
+}
+
+.todo-list.empty {
+  text-align: center;
+  padding: 40px;
+  color: #6c757d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.todo-list.empty p {
+  margin: 5px 0;
+  font-size: 1rem;
+}
+
+.todo-list.empty p:first-child {
+  font-size: 1.1rem;
+  color: #495057;
+  font-weight: 500;
+}
+
+/* Animación de entrada para las tareas */
+.todo-list:not(.empty) {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Estado de carga */
+.todo-list.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+.todo-list.loading::after {
+  content: '';
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
